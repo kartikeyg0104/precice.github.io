@@ -329,3 +329,30 @@ div.logo-holder > img {
     line-clamp: 4;
   }
 }
+
+/* Entry Test: Animated Coupling Visualization
+ * Adds a subtle pulsing animation to the hero image
+ * to visually represent the dynamic nature of solver coupling
+ */
+@keyframes pulse-coupling {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.015);
+    opacity: 0.95;
+  }
+}
+
+.coupling-animated {
+  animation: pulse-coupling 4s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .coupling-animated {
+    animation: none;
+  }
+}
